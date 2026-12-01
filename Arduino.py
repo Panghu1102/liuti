@@ -1,3 +1,4 @@
+# 由 Panghu1102（Li Xinze）完成！
 import math
 
 from config import A_JET, ALPHA_DEG, ETA, K, RHO, V0, V1
@@ -19,7 +20,7 @@ def calc_v0(
 
 alpha_rad = math.radians(ALPHA_DEG)
 
-
+# 真tm燃尽
 def voltage_to_velocity(voltage: float) -> float:
     """Apply the original force and velocity calculations unchanged."""
     force = voltage_to_force(voltage, K, V0)

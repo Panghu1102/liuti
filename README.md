@@ -1,6 +1,10 @@
 # 河道流速与径流量实时监测系统
 
-本项目使用 Arduino 和 ADS1115 采集传感器电压，由 Python 桌面程序计算传感器受力、河道流速、体积流量及累计径流量，并实时显示测量状态。
+本项目使用 Arduino 和 ADS1115 采集传感器电压，由 Python 桌面程序计算传感器受力、河道流速、体积流量及累计径流量，并实时显示测量状态。（为了节省人力，readme用chatgpt总结了，我自己审阅了没有问题的）   
+
+全部代码由Panghu1102（Li Xinze）完成！  
+
+补充一下，本项目采取MIT许可证，允许进行商用等合法一切用途，仅需要注释作者
 
 ## 工作原理
 
@@ -27,19 +31,7 @@ v = Fx / (ETA × RHO × A_JET × V1 × cos(ALPHA_DEG)²)
 - `abs1115.ino` 为 ADS1115 版本；`ads1115_backup.ino` 是使用板载 10 位 ADC 的备份版本。两份草图会向串口输出电压，不要同时将两份程序视为相同硬件配置。
 
 ## Python 环境与依赖
-
-需要 Python 3.10 或更高版本。安装 Python 依赖：
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-Linux 上 Tkinter 有时需单独安装系统包，例如 Debian/Ubuntu：
-
-```bash
-sudo apt install python3-tk
-```
-
+不会下python的别玩电子产品了
 ## 串口配置
 
 在 `config.py` 修改 `SERIAL_PORT` 和 `BAUD_RATE`。默认串口为 `COM3`（Windows）；Linux 常见值为 `/dev/ttyACM0` 或 `/dev/ttyUSB0`。波特率须与 Arduino 草图一致（默认 `9600`）。程序启动后会在后台自动尝试连接和重连；端口不存在或被占用时，界面会显示错误并继续重试。
@@ -47,13 +39,11 @@ sudo apt install python3-tk
 
 ## 河道横截面积
 
-在 `config.py` 修改唯一的 `CHANNEL_AREA = 590.0` 配置值，单位为平方米。该值会显示在 GUI 中，并用于体积流量及累计径流量计算。请勿修改原流速公式使用的 `A_JET` 来替代它。
+在 `config.py` 修改唯一的 `CHANNEL_AREA = 590.0` 配置值，单位为平方米。该值会显示在 GUI 中，并用于体积流量及累计径流量计算。这个590是我根据提供的数据口算的哈，错误的话还能改
 
 ## 启动与使用
 
-```bash
-python main.py
-```
+'python main.py"
 
 - 界面启动后会自动尝试连接串口。
 - 点击“开始测量”开始等待有效数据；收到有效数据后才开始有效测量计时和累计。
@@ -70,14 +60,9 @@ python main.py
 | 累计径流量 | `Σ(Q_previous × Δt)` | m³ |
 | 有效测量时间 | 连续有效样本区间的实际时间间隔之和 | 时:分:秒 |
 
-积分使用 `time.monotonic()` 时间戳，按左端矩形法处理：新样本到达时，将上一个有效流量乘以两样本间实际时间。第一次有效样本只建立积分基准，不计入它之前的未知时长；超出允许间隔的样本也只建立新基准，不跨越缺失区间积分。
+积分使用 `time.monotonic()` 时间戳，按左端矩形法处理：新样本到达时，将上一个有效流量乘以两样本间实际时间。第一次有效样本只建立积分基准，不计入它之前的未知时长；超出允许间隔的样本也只建立新基准，不跨越缺失区间积分。相关公式来自google和chatgpt....
 
 ## 测试
 
-运行单元测试：
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-自动化测试使用明确构造的模拟流速、时间戳和暂停事件，不连接 Arduino。串口连通性、电压范围、ADS1115 接线和真实水流标定仍需连接实际硬件验证。
+你可以在这里测试哈  
+"python -m unittest discover -s tests -v"

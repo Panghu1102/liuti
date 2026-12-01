@@ -1,4 +1,6 @@
+# 由 Panghu1102（Li Xinze）完成！
 """Tkinter real-time monitoring interface."""
+# 高大上不这名字
 
 import queue
 import tkinter as tk

@@ -1,3 +1,4 @@
+# 由 Panghu1102（Li Xinze）完成！
 """Flow-rate calculation and time-aware runoff integration."""
 
 from dataclasses import dataclass
@@ -16,7 +17,7 @@ def volume_flow(velocity: float, channel_area: float = CHANNEL_AREA) -> float:
     if not math.isfinite(flow):
         raise ValueError("Calculated flow is not finite")
     return flow
-
+# 我真tm无语，凭啥我一个完成！
 
 @dataclass(frozen=True)
 class IntegrationResult:

@@ -1,3 +1,4 @@
+# 由 Panghu1102（Li Xinze）完成！
 """Runtime and calibration settings for the river monitoring system."""
 
 SERIAL_PORT = "COM3"
@@ -17,3 +18,4 @@ K = 12.0
 V0 = 0.05
 
 CHANNEL_AREA = 590.0
+# 哈哈哈哈

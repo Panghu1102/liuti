@@ -1,3 +1,4 @@
+// 由 Panghu1102（Li Xinze）完成！
 const int BAUD_RATE = 9600;      // 波特率
 const int FSR_PIN = A0;          // 传感器 OUT 接的引脚
 const float VCC = 5.0;           // 供电电压 V

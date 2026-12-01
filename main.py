@@ -1,3 +1,4 @@
+# 由 Panghu1102（Li Xinze）完成！
 """Application entry point."""
 
 import tkinter as tk
