@@ -1,3 +1,4 @@
+// 由 Panghu1102（Li Xinze）完成！
 #include <Wire.h>
 #include <Adafruit_ADS1X15.h>
 

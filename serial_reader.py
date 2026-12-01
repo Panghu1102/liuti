@@ -1,3 +1,4 @@
+# 由 Panghu1102（Li Xinze）完成！
 """Background serial reader; events are delivered through a thread-safe queue."""
 
 from dataclasses import dataclass
