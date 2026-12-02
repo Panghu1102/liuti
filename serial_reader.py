@@ -69,6 +69,21 @@ class SerialReader:
         )
 
     def _read_forever(self) -> None:
+        serial_exception = getattr(serial, "SerialException", None)
+        if not callable(getattr(serial, "Serial", None)) or not (
+            isinstance(serial_exception, type)
+            and issubclass(serial_exception, BaseException)
+        ):
+            self._emit(
+                "disconnected",
+                message=(
+                    "串口库错误：当前导入的 serial 不是 pyserial。"
+                    "请运行：python -m pip uninstall serial，"
+                    "然后运行：python -m pip install --upgrade pyserial"
+                ),
+            )
+            return
+
         while not self._stop_event.is_set():
             self._emit("connecting", message=f"正在连接 {self.port}")
             try:
