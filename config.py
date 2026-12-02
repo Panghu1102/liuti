@@ -1,7 +1,7 @@
 # 由 Panghu1102（Li Xinze）完成！
 """Runtime and calibration settings for the river monitoring system."""
 
-SERIAL_PORT = "COM5"
+SERIAL_PORT = "COM4"
 BAUD_RATE = 9600
 SERIAL_TIMEOUT_SECONDS = 0.25
 SERIAL_RETRY_SECONDS = 2.0
