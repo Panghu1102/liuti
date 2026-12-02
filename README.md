@@ -35,6 +35,7 @@ python3，以及相关的python库
 ## 串口配置
 
 在 `config.py` 修改 `SERIAL_PORT` 和 `BAUD_RATE`。默认串口为 `COM3`（Windows）；Linux 常见值为 `/dev/ttyACM0` 或 `/dev/ttyUSB0`。波特率须与 Arduino 草图一致（默认 `9600`）。程序启动后会在后台自动尝试连接和重连；端口不存在或被占用时，界面会显示错误并继续重试。
+`SERIAL_TIMEOUT_SECONDS` 控制等待一行完整串口数据的时间，默认 `3` 秒；与 `test.py` 使用的等待时间一致，避免短暂的数据间隔被误判为超时。
 `MAX_SAMPLE_GAP_SECONDS` 控制相邻有效样本之间允许积分的最大间隔；超过该值时会丢弃间隔并以新样本重新建立基准。
 
 ## 河道横截面积
